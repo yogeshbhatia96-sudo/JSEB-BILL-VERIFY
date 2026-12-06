@@ -26,15 +26,14 @@ jobs:
       - name: Install system packages
         run: |
           sudo apt-get update
-          sudo apt-get install -y git zip unzip autoconf libtool pkg-config \
-            zlib1g-dev libncurses5-dev libffi-dev libssl-dev cmake
+          sudo apt-get install -y git zip unzip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libffi-dev libssl-dev cmake
 
       - name: Install Buildozer
         run: |
           pip install --upgrade pip
           pip install buildozer "cython<3"
 
-                - name: Pre-install Android SDK build-tools
+      - name: Pre-install Android SDK build-tools
         run: |
           SDK=$HOME/.buildozer/android/platform/android-sdk
           mkdir -p $SDK/cmdline-tools
@@ -42,8 +41,7 @@ jobs:
           wget -q https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip
           unzip -q commandlinetools-linux-11076708_latest.zip
           mv cmdline-tools $SDK/cmdline-tools/latest
-          yes | $SDK/cmdline-tools/latest/bin/sdkmanager --sdk_root=$SDK \
-            "platform-tools" "platforms;android-33" "build-tools;34.0.0"
+          yes | $SDK/cmdline-tools/latest/bin/sdkmanager --sdk_root=$SDK "platform-tools" "platforms;android-33" "build-tools;34.0.0"
 
       - name: Build APK
         run: buildozer android debug
